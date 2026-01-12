@@ -8,4 +8,6 @@ import java.util.UUID;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<UsuarioEntity, UUID> {
+
+    boolean existsByCpf(String cpf);
 }
