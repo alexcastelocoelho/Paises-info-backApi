@@ -1,5 +1,6 @@
 package com.example.api.first.Mundo_info.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -20,6 +21,11 @@ public class HistoricoEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    @JsonIgnore
+    private UsuarioEntity usuario;
+
     @Column(nullable = false)
     private String codigoPais;
 
@@ -28,4 +34,6 @@ public class HistoricoEntity {
 
     @Column(nullable = false)
     private LocalDateTime dataVisualizacao;
+
+
 }
