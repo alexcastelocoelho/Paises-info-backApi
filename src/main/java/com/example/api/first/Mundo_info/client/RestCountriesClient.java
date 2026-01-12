@@ -16,5 +16,8 @@ public interface RestCountriesClient {
     @GetMapping("/translation/{nomePais}")
     List<PaisDto> buscarPaisPorNome(@PathVariable("nomePais") String nomePais );
 
+    @GetMapping("/alpha/{codigo}")
+    List<PaisDto> buscaPaisPorCodigo(@PathVariable("codigo") String codigoPais);
+
 
 }
