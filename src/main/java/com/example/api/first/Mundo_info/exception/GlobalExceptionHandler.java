@@ -32,6 +32,15 @@ public class GlobalExceptionHandler {
                 ZonedDateTime.now());
     }
 
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(CodigoPaisConflitoException.class)
+    public MensagemErroResponse handlerCodigoPaisConflitoException(CodigoPaisConflitoException exception, HttpServletRequest request, HandlerMethod method) {
+        return new MensagemErroResponse(HttpStatus.CONFLICT,exception.getMessage(),
+                request.getRequestURI(),
+                method.getMethod().getName(),
+                ZonedDateTime.now());
+    }
+
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(RecursoNaoEncontradoException.class)
     public MensagemErroResponse handlerRecursoNaoEncontradoException(RecursoNaoEncontradoException exception, HttpServletRequest request, HandlerMethod method) {
