@@ -11,5 +11,5 @@ import java.util.UUID;
 public interface FavoritoRepository extends JpaRepository<FavoritoEntity, Integer> {
     List<FavoritoEntity> findByUsuarioId(UUID usuarioId);
 
-    boolean existsByCodigoPais(String codigoPais);
+    boolean existsByUsuarioIdAndCodigoPais(UUID usuarioId,String codigoPais);
 }

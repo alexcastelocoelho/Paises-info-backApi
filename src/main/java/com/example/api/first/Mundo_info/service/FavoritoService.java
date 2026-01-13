@@ -29,7 +29,8 @@ public class FavoritoService {
 
     public void adicionarPaisAosFavoritos(CodigoPaisRequestDto codigoPais, UUID usuarioId){
         UsuarioEntity usuario = usuarioRepository.findById(usuarioId).orElseThrow(() -> new RecursoNaoEncontradoException("Usuario não localizado"));
-        if (favoritoRepository.existsByCodigoPais(codigoPais.codigo())){
+
+        if (favoritoRepository.existsByUsuarioIdAndCodigoPais(usuario.getId(),codigoPais.codigo())){
             throw new CodigoPaisConflitoException("codigo de pais já registrado para o usuario");
         }
 
