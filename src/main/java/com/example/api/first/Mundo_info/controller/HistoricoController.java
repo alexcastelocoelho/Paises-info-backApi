@@ -18,13 +18,13 @@ public class HistoricoController {
     private final HistoricoService historicoService;
 
 
-    @GetMapping("usuarios/{usuarioId}/pesquisa")
+    @GetMapping("/usuarios/{usuarioId}/pesquisa")
     public ResponseEntity<PaisDto> buscarPaisPorNomeESalvarHistoricoUsuario(@PathVariable("usuarioId") UUID usuarioId, @RequestParam("nome") String nomePais) {
         PaisDto pais = historicoService.buscarPaisPorNomeESalvarHistoricoUsuario(nomePais, usuarioId);
         return ResponseEntity.ok(pais);
     }
 
-    @GetMapping("usuarios/{usuarioId}/historico")
+    @GetMapping("/usuarios/{usuarioId}/historico")
     public ResponseEntity<List<HistoricoEntity>> listarHistoricoUsuario(@PathVariable("usuarioId") UUID id) {
         var historicoUsuario = historicoService.buscarHistoricoPorUsuario(id);
         return ResponseEntity.ok(historicoUsuario);
